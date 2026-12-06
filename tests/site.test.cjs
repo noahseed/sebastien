@@ -45,6 +45,8 @@ test('Navigation, accessibilité, images et carrousel', { timeout: 180000 }, asy
         for (const width of [320, 390, 768, 1024, 1440]) {
             await page.setViewportSize({ width, height: 800 });
             await page.goto(url);
+            const displayedYear = await page.evaluate(() => new Date().getFullYear());
+            assert.equal(await page.locator('footer [data-copyright-year]').textContent(), `2012–${displayedYear}`);
             await current('moi');
             await page.evaluate(() => document.fonts.ready);
             assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Débordement à ${width}px`);
