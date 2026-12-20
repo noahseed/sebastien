@@ -34,7 +34,7 @@ $(function () {
         document.fonts.ready.then(refreshScrollSpy);
     }
 
-    $(".navbar a, footer a[href^='#'], .skip-link").on("click", function (event) {
+    $(".navbar a, .hero a[href^='#'], footer a[href^='#'], .skip-link").on("click", function (event) {
         var hash = this.hash;
         var target = hash && document.getElementById(hash.slice(1));
 

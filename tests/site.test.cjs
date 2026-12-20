@@ -6,7 +6,7 @@ const path = require('node:path');
 const { chromium } = require('playwright');
 
 const root = path.resolve(__dirname, '..');
-const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json' };
+const types = { '.svg': 'image/svg+xml', '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json' };
 
 test('Navigation, accessibilité, images et carrousel', { timeout: 180000 }, async () => {
     const server = createServer(async (request, response) => {
@@ -35,7 +35,7 @@ test('Navigation, accessibilité, images et carrousel', { timeout: 180000 }, asy
         const errors = [];
         page.on('pageerror', error => errors.push(error.message));
         page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
-        const ids = ['moi', 'languages', 'experience', 'formations', 'portfolio', 'citations'];
+        const ids = ['moi', 'portfolio', 'languages', 'experience', 'formations', 'citations'];
         async function current(id) {
             await page.waitForFunction(id => {
                 const links = document.querySelectorAll('.navbar a[aria-current="location"]');
@@ -50,6 +50,15 @@ test('Navigation, accessibilité, images et carrousel', { timeout: 180000 }, asy
             await current('moi');
             await page.evaluate(() => document.fonts.ready);
             assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Débordement à ${width}px`);
+            if (width < 768) {
+                const brand = await page.locator('.navbar-brand').boundingBox();
+                const contact = await page.locator('.contact').boundingBox();
+                const toggle = await page.locator('.navbar-toggle').boundingBox();
+                assert(brand.x + brand.width <= contact.x && contact.x + contact.width <= toggle.x,
+                    `Chevauchement du menu à ${width}px`);
+            }
+            await page.locator('.hero a[href="#portfolio"]').click();
+            await current('portfolio');
             for (const id of ids) {
                 if (width < 768) {
                     await page.locator('.navbar-toggle').click();
