@@ -57,6 +57,12 @@ test('Navigation, accessibilité, images et carrousel', { timeout: 180000 }, asy
                 assert(brand.x + brand.width <= contact.x && contact.x + contact.width <= toggle.x,
                     `Chevauchement du menu à ${width}px`);
             }
+            await page.locator('.contact button').click();
+            assert(await page.locator('#contact-links').isVisible());
+            assert.deepEqual(await page.locator('#contact-links a').evaluateAll(nodes => nodes.map(a => a.href)),
+                ['https://t.me/noahseed', 'https://www.linkedin.com/in/noahseed/']);
+            await page.keyboard.press('Escape');
+            assert(await page.locator('#contact-links').isHidden());
             await page.locator('.hero a[href="#portfolio"]').click();
             await current('portfolio');
             for (const id of ids) {
@@ -79,6 +85,17 @@ test('Navigation, accessibilité, images et carrousel', { timeout: 180000 }, asy
                 await current(id);
             }
         }
+        // Select a section before Bootstrap finishes opening the mobile menu.
+        await page.setViewportSize({ width: 390, height: 844 });
+        await page.goto(url);
+        await page.evaluate(() => {
+            document.querySelector('.navbar-toggle').click();
+            document.querySelector('#myNavbar a[href="#portfolio"]').click();
+        });
+        await page.waitForFunction(() => document.activeElement.id === 'portfolio');
+        assert(await page.locator('#myNavbar').isHidden());
+        await current('portfolio');
+
         // Regression: resizing an expanded mobile menu must not inflate the offset.
         await page.setViewportSize({ width: 390, height: 800 });
         await page.goto(url);

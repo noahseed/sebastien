@@ -65,8 +65,17 @@ $(function () {
             );
         }
 
-        if (menu.hasClass("in") && $(".navbar-toggle").is(":visible")) {
-            menu.one("hidden.bs.collapse", scrollToTarget).collapse("hide");
+        // Bootstrap ignores hide() while the opening transition is running.
+        menu.off(".sectionJump");
+        if ($(".navbar-toggle").is(":visible") && menu.is(".in, .collapsing")) {
+            menu.one("hidden.bs.collapse.sectionJump", scrollToTarget);
+            if (menu.hasClass("in")) {
+                menu.collapse("hide");
+            } else if ($(".navbar-toggle").attr("aria-expanded") === "true") {
+                menu.one("shown.bs.collapse.sectionJump", function () {
+                    menu.collapse("hide");
+                });
+            }
         } else {
             scrollToTarget();
         }

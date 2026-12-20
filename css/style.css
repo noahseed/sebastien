@@ -247,8 +247,30 @@ section:focus {
 
 .contact {
     float: right;
-    padding: 10px 16px;
     margin-top: 3px;
+}
+
+.contact button {
+    background: transparent;
+    padding: 10px 16px;
+}
+
+#contact-links {
+    background: #17172c;
+    border: 1px solid #ffffff30;
+    border-radius: 14px;
+    padding: 6px;
+}
+
+#contact-links a {
+    color: #eeeaff;
+    padding: 13px 18px;
+    border-radius: 9px;
+    font-size: 16px;
+}
+
+#contact-links a:is(:hover, :focus) {
+    background: #302751;
 }
 
 .hero {
@@ -321,16 +343,22 @@ section {
     background: #101022;
 }
 
-#languages .heading {
-    text-align: center;
+#languages h2 {
+    margin-bottom: 10px;
 }
 
-#languages .heading:not(:first-of-type) {
-    margin-top: 24px;
+#languages .container + .black-divider + .heading {
+    margin-top: 22px;
+}
+
+.more img[src$="linkedin-black.webp"] {
+    filter: grayscale(1) brightness(3);
+    object-fit: contain;
+    background: black;
 }
 
 .progress {
-    margin: 36px 0 20px;
+    margin: 34px 0 10px;
     height: 7px;
     overflow: visible;
     background: #302d49;
@@ -473,6 +501,9 @@ footer {
     .navbar .contact {
         position: absolute;
         right: 70px;
+    }
+
+    .contact button {
         padding-inline: 10px;
         font-size: 13px;
     }
@@ -567,8 +598,15 @@ footer {
     }
 
     .links {
-        gap: 9px;
-        font-size: 15px;
+        gap: 2px;
+        font-size: 17px;
+    }
+
+    .links a,.more a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        font-size: 17px;
     }
 
     section {
