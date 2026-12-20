@@ -60,8 +60,12 @@ test('Navigation, accessibilité, images et carrousel', { timeout: 180000 }, asy
             await page.locator('.contact button').click();
             assert(await page.locator('#contact-links').isVisible());
             assert.deepEqual(await page.locator('#contact-links a').evaluateAll(nodes => nodes.map(a => a.href)),
-                ['https://t.me/noahseed', 'https://www.linkedin.com/in/noahseed/']);
+                [url + '/#contact', 'https://t.me/noahseed', 'https://www.linkedin.com/in/noahseed/']);
             await page.keyboard.press('Escape');
+            assert(await page.locator('#contact-links').isHidden());
+            await page.locator('.contact button').click();
+            await page.locator('#contact-links a[href="#contact"]').click();
+            await current('contact');
             assert(await page.locator('#contact-links').isHidden());
             await page.locator('.hero a[href="#portfolio"]').click();
             await current('portfolio');
@@ -85,6 +89,19 @@ test('Navigation, accessibilité, images et carrousel', { timeout: 180000 }, asy
                 await current(id);
             }
         }
+        const form = page.locator('.contact-form');
+        assert.equal(await form.getAttribute('action'), 'https://formspree.io/f/xnppzkpk');
+        assert.equal(await form.getAttribute('method'), 'POST');
+        assert.equal(await form.locator(':required').count(), 3);
+        await form.getByLabel('Votre nom').fill('Test');
+        await form.getByLabel('Votre message').fill('Essai local');
+        await form.getByLabel('Votre adresse e-mail').fill('invalide');
+        assert.equal(await form.evaluate(f => f.checkValidity()), false);
+        await form.getByLabel('Votre adresse e-mail').fill('test@example.org');
+        assert.equal(await form.evaluate(f => f.checkValidity()), true);
+        assert.deepEqual(await form.evaluate(f => Object.fromEntries(new FormData(f))),
+            { name: 'Test', email: 'test@example.org', message: 'Essai local' });
+
         // Select a section before Bootstrap finishes opening the mobile menu.
         await page.setViewportSize({ width: 390, height: 844 });
         await page.goto(url);

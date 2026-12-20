@@ -43,15 +43,18 @@
                         <span class="icon-bar"></span>
                     </button>
                 </div>
-                <div class="contact dropdown">
-                    <button class="button" type="button" data-toggle="dropdown" aria-expanded="false" aria-controls="contact-links">
-                        Me contacter <span class="caret"></span>
-                    </button>
-                    <ul class="dropdown-menu dropdown-menu-right" id="contact-links">
-                        <li><a href="https://t.me/noahseed" target="_blank" rel="noopener noreferrer">Telegram ↗</a></li>
-                        <li><a href="https://www.linkedin.com/in/noahseed/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
-                    </ul>
-                </div>
+                <ul class="contact nav">
+                    <li class="dropdown">
+                        <button class="button" type="button" data-toggle="dropdown" aria-expanded="false" aria-controls="contact-links">
+                            Me contacter <span class="caret"></span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-right" id="contact-links">
+                            <li><a href="#contact">Formulaire</a></li>
+                            <li><a href="https://t.me/noahseed" target="_blank" rel="noopener noreferrer">Telegram ↗</a></li>
+                            <li><a href="https://www.linkedin.com/in/noahseed/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+                        </ul>
+                    </li>
+                </ul>
                 <div class="collapse navbar-collapse" id="myNavbar">
                     <ul class="nav navbar-nav">
                         <li><a href="#moi">Moi</a></li>
@@ -357,6 +360,29 @@
                         <span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span>
                     </button>
                 </div>
+            </div>
+        </section>
+        <section id="contact" aria-labelledby="contact-title">
+            <div class="container">
+                <h2 id="contact-title">Me contacter</h2>
+                <p>Une question, un projet ou une opportunité professionnelle ? Écrivez-moi avec ce formulaire.</p>
+                <p id="required-fields">Tous les champs sont obligatoires.</p>
+                <form class="contact-form" action="https://formspree.io/f/xnppzkpk" method="POST" aria-describedby="required-fields form-info">
+                  <div>
+                    <label for="name">Votre nom</label>
+                    <input id="name" name="name" type="text" autocomplete="name" maxlength="120" required>
+                  </div>
+                  <div>
+                    <label for="email">Votre adresse e-mail</label>
+                    <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+                  </div>
+                  <div>
+                    <label for="message">Votre message</label>
+                    <textarea id="message" name="message" rows="7" maxlength="10000" required></textarea>
+                  </div>
+                  <p id="form-info">Votre nom, votre adresse e-mail et votre message seront transmis via Formspree pour me permettre de vous répondre. Après l’envoi, vous serez dirigé vers la page de confirmation de Formspree.</p>
+                  <button class="button main" type="submit">Envoyer le message</button>
+                </form>
             </div>
         </section>
         </main>
